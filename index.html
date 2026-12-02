@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurEver Care</title>
+  <style>
+    /* ===== GLOBAL ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #0d0d0d; color: #fff; overflow: hidden; }
+
+    /* ===== FADE ANIMATION ===== */
+    .fade-out { animation: fadeOut 1s forwards; }
+    .fade-in { animation: fadeIn 1s forwards; }
+    @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== LOADING PAGE ===== */
+    #loading-page {
+      height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #1a1a1a, #000);
+    }
+
+    .title {
+      font-size: 3rem;
+      color: #ffcc00;
+      text-shadow: 0 0 15px #ffcc00;
+      margin-bottom: 40px;
+    }
+
+    .carousel {
+      width: 300px; height: 300px;
+      perspective: 1000px;
+      position: relative;
+    }
+
+    .carousel-inner {
+      width: 100%; height: 100%;
+      position: absolute;
+      transform-style: preserve-3d;
+      animation: rotate 12s infinite linear;
+    }
+
+    .carousel-inner img {
+      position: absolute; width: 180px; height: 180px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+
+    .carousel-inner img:nth-child(1) { transform: rotateY(0deg) translateZ(250px); }
+    .carousel-inner img:nth-child(2) { transform: rotateY(72deg) translateZ(250px); }
+    .carousel-inner img:nth-child(3) { transform: rotateY(144deg) translateZ(250px); }
+    .carousel-inner img:nth-child(4) { transform: rotateY(216deg) translateZ(250px); }
+    .carousel-inner img:nth-child(5) { transform: rotateY(288deg) translateZ(250px); }
+
+    @keyframes rotate {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    .loading-text {
+      margin-top: 40px;
+      font-size: 1.2rem;
+      color: #ccc;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.5; }
+    }
+
+    /* ===== LOGIN PAGE ===== */
+    #login-page {
+      display: none;
+      height: 100vh; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #222, #111);
+      /*background: url('paw-pattern1.jpeg') no-repeat center center/cover;
+      position: relative;*/
+    }
+    
+
+    .login-container {
+      width: 400px; background: rgba(255,255,255,0.05);
+      padding: 30px; border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide-in { transform: translateX(0); }
+    .slide-left { transform: translateX(-100%); }
+    .slide-right { transform: translateX(100%); }
+
+    .login-container h2 {
+      text-align: center; margin-bottom: 20px;
+      color: #ffcc00;
+      text-shadow: 0 0 8px #ffcc00;
+    }
+
+    .form-group { margin-bottom: 15px; }
+    .form-group input {
+      width: 100%; padding: 12px;
+      background: rgba(255,255,255,0.1);
+      border: none; outline: none; color: #fff;
+      border-radius: 8px;
+    }
+
+    .btn {
+      width: 100%; padding: 12px;
+      border: none; outline: none; cursor: pointer;
+      background: #ffcc00; color: #000; font-weight: bold;
+      border-radius: 8px; margin-top: 10px;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #ffaa00; }
+
+    .toggle-text {
+      margin-top: 15px; text-align: center;
+      color: #aaa; font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .toggle-text span { color: #ffcc00; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== LOADING PAGE ===== -->
+  <div id="loading-page">
+    <div class="title">🐾 FurEver Care</div>
+    <div class="carousel">
+      <div class="carousel-inner">
+        <img src="Dog.jpeg" alt="Pet1">
+        <img src="Dog1.jpeg" alt="Pet2">
+        <img src="Dog2.jpeg" alt="Pet3">
+        <img src="Dog3.jpeg" alt="Pet4">
+        <img src="Dog4.jpeg" alt="Pet5">
+      </div>
+    </div>
+    <div class="loading-text">Loading...</div>
+  </div>
+
+  
+
+  
+</body>
+</html>

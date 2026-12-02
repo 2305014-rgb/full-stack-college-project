@@ -1,0 +1,6 @@
+name: 'Buddy',
+    breed: 'Golden Retriever',
+    age: '2 years',
+    type: 'Dog',
+    gender: 'Male',
+    price: 5000,

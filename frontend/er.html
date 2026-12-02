@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FurEver Care – ER Diagram (Chen Style)</title>
+  <style>
+    body {
+      margin: 0;
+      background: #020617;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #e5e7eb;
+    }
+    h1 {
+      text-align: center;
+      margin: 12px 0 0;
+      font-size: 22px;
+      color: #e5e7eb;
+    }
+    p.subtitle {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      margin: 2px 0 8px;
+    }
+    svg {
+      display: block;
+      margin: 0 auto 16px;
+      background: #020617;
+    }
+    .entity {
+      fill: #0f172a;
+      stroke: #38bdf8;
+      stroke-width: 1.5;
+    }
+    .rel {
+      fill: #020617;
+      stroke: #f97316;
+      stroke-width: 1.5;
+    }
+    .attr {
+      fill: #020617;
+      stroke: #9ca3af;
+      stroke-width: 1;
+    }
+    .label {
+      fill: #e5e7eb;
+      font-size: 11px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    .small {
+      font-size: 9px;
+    }
+    .pk {
+      fill: #f97316;
+      font-size: 9px;
+    }
+  </style>
+</head>
+<body>
+  <h1>FurEver Care – ER Diagram</h1>
+  <p class="subtitle">Main entities and relationships (Chen notation style)</p>
+
+  <!-- Width/height big enough for print/screenshot -->
+  <svg width="1100" height="650">
+    <!-- ========== ENTITIES ========== -->
+
+    <!-- USER -->
+    <rect x="60" y="80" width="150" height="60" rx="6" class="entity" />
+    <text x="135" y="110" class="label">USER</text>
+    <text x="135" y="125" class="label small">user_id (PK), email, role, phone</text>
+
+    <!-- PROFILE -->
+    <rect x="60" y="210" width="150" height="55" rx="6" class="entity" />
+    <text x="135" y="237" class="label">PROFILE</text>
+    <text x="135" y="252" class="label small">profile_id, user_id (FK)</text>
+
+    <!-- APPOINTMENT -->
+    <rect x="430" y="80" width="170" height="70" rx="6" class="entity" />
+    <text x="515" y="110" class="label">APPOINTMENT</text>
+    <text x="515" y="127" class="label small">
+      appointment_id, user_id (FK), service_id (FK)
+    </text>
+
+    <!-- SERVICE -->
+    <rect x="770" y="80" width="150" height="60" rx="6" class="entity" />
+    <text x="845" y="110" class="label">SERVICE</text>
+    <text x="845" y="125" class="label small">service_id, name, price</text>
+
+    <!-- PET -->
+    <rect x="430" y="290" width="170" height="70" rx="6" class="entity" />
+    <text x="515" y="320" class="label">PET</text>
+    <text x="515" y="337" class="label small">pet_id, name, type, is_available</text>
+
+    <!-- ADOPTION_APPLICATION -->
+    <rect x="770" y="290" width="210" height="70" rx="6" class="entity" />
+    <text x="875" y="320" class="label">ADOPTION_APPLICATION</text>
+    <text x="875" y="337" class="label small">
+      application_id, user_id, pet_id, status
+    </text>
+
+    <!-- CONTACT -->
+    <rect x="60" y="400" width="170" height="65" rx="6" class="entity" />
+    <text x="145" y="430" class="label">CONTACT</text>
+    <text x="145" y="447" class="label small">contact_id, name, email, status</text>
+
+    <!-- REVIEW -->
+    <rect x="430" y="470" width="170" height="65" rx="6" class="entity" />
+    <text x="515" y="500" class="label">REVIEW</text>
+    <text x="515" y="517" class="label small">review_id, user_id, rating</text>
+
+    <!-- ========== RELATIONSHIPS (DIAMONDS) ========== -->
+
+    <!-- USER - PROFILE -->
+    <polygon points="225,205 270,230 225,255 180,230" class="rel" />
+    <text x="225" y="231" class="label small">has</text>
+
+    <!-- USER - APPOINTMENT -->
+    <polygon points="305,90 350,120 305,150 260,120" class="rel" />
+    <text x="305" y="120" class="label small">books</text>
+
+    <!-- SERVICE - APPOINTMENT -->
+    <polygon points="640,90 685,120 640,150 595,120" class="rel" />
+    <text x="640" y="120" class="label small">for</text>
+
+    <!-- USER - ADOPTION_APPLICATION -->
+    <polygon points="640,255 685,285 640,315 595,285" class="rel" />
+    <text x="640" y="285" class="label small">applies</text>
+
+    <!-- PET - ADOPTION_APPLICATION -->
+    <polygon points="695,345 740,375 695,405 650,375" class="rel" />
+    <text x="695" y="375" class="label small">for pet</text>
+
+    <!-- USER - CONTACT -->
+    <polygon points="260,405 305,435 260,465 215,435" class="rel" />
+    <text x="260" y="435" class="label small">sends</text>
+
+    <!-- USER - REVIEW -->
+    <polygon points="350,475 395,505 350,535 305,505" class="rel" />
+    <text x="350" y="505" class="label small">writes</text>
+
+    <!-- ========== LINES (with simple 1/M text near ends) ========== -->
+
+    <!-- USER to PROFILE (1—1) -->
+    <line x1="135" y1="140" x2="135" y2="205" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="130" y="165" class="label small">1</text>
+    <text x="130" y="192" class="label small">1</text>
+
+    <!-- PROFILE to has diamond -->
+    <line x1="145" y1="237" x2="180" y2="230" stroke="#9ca3af" stroke-width="1" />
+
+    <!-- USER to books diamond -->
+    <line x1="210" y1="110" x2="260" y2="120" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="225" y="103" class="label small">1</text>
+
+    <!-- books diamond to APPOINTMENT -->
+    <line x1="350" y1="120" x2="430" y2="115" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="370" y="107" class="label small">M</text>
+
+    <!-- APPOINTMENT to for diamond -->
+    <line x1="600" y1="115" x2="595" y2="120" stroke="#9ca3af" stroke-width="1.2" />
+
+    <!-- for diamond to SERVICE -->
+    <line x1="685" y1="120" x2="770" y2="110" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="705" y="103" class="label small">1</text>
+    <text x="625" y="133" class="label small">M</text>
+
+    <!-- USER to applies diamond (adoption) -->
+    <line x1="210" y1="120" x2="260" y2="120" stroke="#374151" stroke-dasharray="2,3" stroke-width="1" />
+    <line x1="260" y1="120" x2="305" y2="200" stroke="#374151" stroke-dasharray="2,3" stroke-width="1" />
+    <line x1="305" y1="200" x2="595" y2="285" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="310" y="190" class="label small">1</text>
+
+    <!-- applies diamond to ADOPTION_APPLICATION -->
+    <line x1="685" y1="285" x2="770" y2="315" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="720" y="298" class="label small">M</text>
+
+    <!-- PET to for pet diamond -->
+    <line x1="600" y1="325" x2="650" y2="375" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="618" y="338" class="label small">1</text>
+
+    <!-- for pet diamond to ADOPTION_APPLICATION -->
+    <line x1="740" y1="375" x2="770" y2="345" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="748" y="361" class="label small">M</text>
+
+    <!-- USER to sends (CONTACT) -->
+    <line x1="135" y1="140" x2="145" y2="400" stroke="#9ca3af" stroke-dasharray="2,3" stroke-width="1.2" />
+    <line x1="145" y1="400" x2="215" y2="435" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="150" y="190" class="label small">1</text>
+
+    <!-- sends to CONTACT -->
+    <line x1="305" y1="435" x2="230" y2="435" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="255" y="427" class="label small">M</text>
+
+    <!-- USER to writes (REVIEW) -->
+    <line x1="135" y1="140" x2="135" y2="500" stroke="#9ca3af" stroke-dasharray="2,3" stroke-width="1.2" />
+    <line x1="135" y1="500" x2="305" y2="505" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="140" y="220" class="label small">1</text>
+
+    <!-- writes to REVIEW -->
+    <line x1="395" y1="505" x2="430" y2="502" stroke="#9ca3af" stroke-width="1.2" />
+    <text x="410" y="495" class="label small">M</text>
+  </svg>
+</body>
+</html>

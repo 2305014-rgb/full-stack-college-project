@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurEver Care - Project Presentation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1f2937;
+      overflow: hidden;
+      /* FurEver Care website-style background: teal–coral gradient + soft pattern */
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #134e4a 50%, #0f172a 75%, #7f1d1d 100%);
+      background-size: 400% 400%;
+      min-height: 100vh;
+    }
+    .slide {
+      display: none;
+      min-height: 100vh;
+      padding: 48px 64px;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(20, 178, 170, 0.15), transparent),
+                  radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 107, 107, 0.12), transparent),
+                  repeating-radial-gradient(circle at 20% 80%, transparent 0, transparent 8px, rgba(20, 178, 170, 0.03) 8px, rgba(20, 178, 170, 0.03) 16px);
+      pointer-events: none;
+    }
+    .slide .slide-content {
+      position: relative;
+      z-index: 1;
+      background: rgba(248, 250, 252, 0.96);
+      padding: 40px 48px;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      max-width: 900px;
+      border: 1px solid rgba(20, 178, 170, 0.2);
+    }
+    .slide.active { display: flex; animation: fade 0.4s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .slide h1 { font-size: 2.5rem; margin-bottom: 24px; color: #0d9488; border-bottom: 3px solid #20b2aa; padding-bottom: 12px; }
+    .slide h2 { font-size: 1.5rem; margin: 20px 0 12px; color: #dc2626; }
+    .slide ul { margin-left: 24px; line-height: 1.8; color: #334155; }
+    .slide p { line-height: 1.7; margin-bottom: 12px; color: #334155; }
+    .slide .sub { font-size: 0.95rem; color: #64748b; margin-top: 8px; }
+    .title-slide { text-align: center; }
+    .title-slide .slide-content { background: linear-gradient(135deg, rgba(20, 178, 170, 0.95) 0%, rgba(13, 148, 136, 0.98) 50%, rgba(255, 107, 107, 0.2) 100%); border: none; }
+    .title-slide h1 { font-size: 3rem; border: none; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .title-slide .subtitle { font-size: 1.25rem; color: rgba(255,255,255,0.95); margin-top: 16px; }
+    .title-slide .sub { color: rgba(255,255,255,0.8); }
+    .nav { position: fixed; bottom: 24px; right: 24px; display: flex; gap: 12px; z-index: 10; }
+    .nav button { padding: 10px 20px; background: linear-gradient(135deg, #20b2aa 0%, #0d9488 100%); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; box-shadow: 0 4px 14px rgba(20, 178, 170, 0.4); }
+    .nav button:hover { background: linear-gradient(135deg, #1a9a94 0%, #0f766e 100%); transform: translateY(-1px); }
+    .nav .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; }
+    .nav .dot.active { background: #20b2aa; }
+    .slide-num { position: fixed; bottom: 24px; left: 24px; color: rgba(255,255,255,0.8); font-size: 0.9rem; z-index: 10; }
+  </style>
+</head>
+<body>
+  <!-- Slide 1: Title -->
+  <div class="slide active" data-slide="1">
+    <div class="slide-content title-slide">
+      <h1>FurEver Care</h1>
+      <p class="subtitle">Pet Care Platform – Appointments, Adoptions & Services</p>
+      <p class="sub" style="margin-top: 32px;">Project Presentation</p>
+    </div>
+  </div>
+
+  <!-- Slide 2: Group & Supervisor -->
+  <div class="slide" data-slide="2">
+    <div class="slide-content">
+      <h1>Group Members & Supervisor</h1>
+      <p class="sub">Fill in your details before presenting</p>
+      <ul>
+        <li><strong>Roll No. 1</strong> – [Name 1]</li>
+        <li><strong>Roll No. 2</strong> – [Name 2]</li>
+        <li><strong>Roll No. 3</strong> – [Name 3]</li>
+        <li style="margin-top: 24px;"><strong>Supervisor</strong> – [Supervisor Name]</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slide 3: Introduction -->
+  <div class="slide" data-slide="3">
+    <div class="slide-content">
+    <h1>Introduction</h1>
+    <p><strong>FurEver Care</strong> is a web-based pet care platform that helps pet owners and clinics manage appointments, adoptions, and services in one place.</p>
+    <h2>Objectives</h2>
+    <ul>
+      <li>Allow users to book grooming, vet, and vaccination appointments</li>
+      <li>Enable pet adoption listings and applications</li>
+      <li>Let admins manage users, pets, services, appointments, adoptions, and contact inquiries</li>
+      <li>Send email notifications for bookings, status updates, and contact replies</li>
+    </ul>
+    <h2>Scope</h2>
+    <p>Public site (services, adoptions, contact, reviews), user registration/login, user profile (appointments & adoptions), and admin dashboard with full CRUD and notifications.</p>
+    </div>
+  </div>
+
+  <!-- Slide 4: SRS -->
+  <div class="slide" data-slide="4">
+    <div class="slide-content">
+    <h1>SRS (Software Requirements Specification)</h1>
+    <h2>Functional Requirements</h2>
+    <ul>
+      <li>User registration, login, OTP-based password reset</li>
+      <li>Book appointments (date, time, service, optional UPI payment reference)</li>
+      <li>Apply for pet adoption; view own appointments and adoptions</li>
+      <li>Submit contact form and reviews</li>
+      <li>Admin: manage users (block), pets, services, appointments (confirm/cancel), adoptions (approve/reject), contact inquiries (status, notes)</li>
+    </ul>
+    <h2>Non-Functional Requirements</h2>
+    <ul>
+      <li>Security: JWT auth, rate limiting, input sanitization</li>
+      <li>Usability: Responsive UI, clear feedback (toasts)</li>
+      <li>Reliability: Error handling so dashboard/profile data is not lost on API errors</li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Slide 5: Design -->
+  <div class="slide" data-slide="5">
+    <div class="slide-content">
+    <h1>Design</h1>
+    <h2>Architecture</h2>
+    <p>Three-tier: <strong>Frontend (React)</strong> → <strong>Backend API (Node.js + Express)</strong> → <strong>Database (MongoDB)</strong>.</p>
+    <h2>Frontend Structure</h2>
+    <ul>
+      <li>Pages: Home, Adoptions, Profile, Admin Dashboard, Admin Login</li>
+      <li>Components: Navbar, Footer, modals (Appointment, Service Booking, Adoption, Contact, Review), Auth & Admin contexts</li>
+    </ul>
+    <h2>Backend Structure</h2>
+    <ul>
+      <li>Routes: auth, adminAuth, pets, services, appointments, adoptions, profiles, reviews, contacts, admin</li>
+      <li>Models: User, Pet, Service, Appointment, AdoptionApplication, Review, Contact</li>
+      <li>Middleware: auth, adminAuth, rate limiter, sanitization</li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Slide 6: Implementation -->
+  <div class="slide" data-slide="6">
+    <div class="slide-content">
+    <h1>Implementation</h1>
+    <h2>Tech Stack</h2>
+    <ul>
+      <li><strong>Frontend:</strong> React, Vite, React Router, Tailwind CSS, Radix UI, Axios, Framer Motion</li>
+      <li><strong>Backend:</strong> Node.js, Express.js, Mongoose, JWT, Nodemailer</li>
+      <li><strong>Database:</strong> MongoDB</li>
+    </ul>
+    <h2>Key Features Implemented</h2>
+    <ul>
+      <li>User & admin login; OTP password reset; appointment booking with optional UPI QR</li>
+      <li>Service booking (stored as appointments); adoption applications; contact form with status emails</li>
+      <li>Admin dashboard: users, pets, services, appointments, adoptions, contacts with email notifications</li>
+      <li>Profile: view/cancel/reschedule appointments; filter history</li>
+    </ul>
+    </div>
+  </div>
+
+  <!-- Slide 7: Testing -->
+  <div class="slide" data-slide="7">
+    <div class="slide-content">
+    <h1>Testing</h1>
+    <h2>API Testing</h2>
+    <ul>
+      <li><strong>Postman</strong> – All backend APIs tested (auth, appointments, adoptions, admin, contacts, reviews, services)</li>
+      <li>Request/response validation for success and error cases</li>
+    </ul>
+    <h2>Manual / Functional Testing</h2>
+    <ul>
+      <li>User flow: register, login, book appointment, apply for adoption, submit contact and review</li>
+      <li>Admin flow: login, manage pets/services, confirm/cancel appointments, approve/reject adoptions, update contact status</li>
+      <li>Email checks: user and admin notifications (booking, status change, contact status)</li>
+    </ul>
+    <p class="sub">Test cases documented in <strong>TEST_CASES.md</strong> for reference.</p>
+    </div>
+  </div>
+
+  <!-- Slide 8: Report -->
+  <div class="slide" data-slide="8">
+    <div class="slide-content">
+    <h1>Report</h1>
+    <ul>
+      <li><strong>DOCUMENTATION.md</strong> – Project overview, tech stack, backend/frontend file descriptions, recent changes, FAQ</li>
+      <li><strong>TEST_CASES.md</strong> – Manual test cases for all features</li>
+      <li>Feasibility (technical, financial, schedule) and software requirements aligned with React, Node.js, MongoDB stack</li>
+      <li>Admin and user features documented for submission and viva</li>
+    </ul>
+    <h2>Conclusion</h2>
+    <p>FurEver Care delivers a working pet care platform with appointments, adoptions, services, contact, reviews, and a full admin dashboard with email notifications. The system is built with modern, open-source technologies and is suitable for academic submission and future extension.</p>
+    <p class="sub" style="margin-top: 24px;">Thank you.</p>
+    </div>
+  </div>
+
+  <div class="slide-num"><span id="current">1</span> / <span id="total">8</span></div>
+  <div class="nav">
+    <button type="button" id="prev">Previous</button>
+    <button type="button" id="next">Next</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+    document.getElementById('total').textContent = total;
+
+    function show(i) {
+      current = (i + total) % total;
+      slides.forEach((s, k) => s.classList.toggle('active', k === current));
+      document.getElementById('current').textContent = current + 1;
+    }
+    document.getElementById('prev').onclick = () => show(current - 1);
+    document.getElementById('next').onclick = () => show(current + 1);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+    });
+  </script>
+</body>
+</html>
+ l

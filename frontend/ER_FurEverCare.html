@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FurEver Care – ER Diagram (Table Style)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+    }
+    h1 {
+      text-align: center;
+      margin: 8px 0 4px;
+      font-size: 22px;
+    }
+    p.subtitle {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      margin: 0 0 6px;
+    }
+    svg {
+      display: block;
+      margin: 0 auto;
+      background: #020617;
+    }
+    .table-box {
+      fill: #020617;
+      stroke: #9ca3af;
+      stroke-width: 1.3;
+    }
+    .table-header {
+      fill: #0f172a;
+    }
+    .table-title {
+      fill: #e5e7eb;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .table-text {
+      fill: #e5e7eb;
+      font-size: 9px;
+    }
+    .pk-text {
+      fill: #f97316;
+      font-size: 9px;
+      font-weight: bold;
+    }
+    .fk-text {
+      fill: #38bdf8;
+      font-size: 9px;
+      font-weight: bold;
+    }
+    .card-label {
+      fill: #9ca3af;
+      font-size: 9px;
+    }
+    .line {
+      stroke: #9ca3af;
+      stroke-width: 1.1;
+      fill: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>FurEver Care – ER Diagram</h1>
+  <p class="subtitle">Relational-style ER diagram with tables and 1-to-M links</p>
+
+  <!-- Big canvas so you can zoom / screenshot -->
+  <svg width="1150" height="600">
+    <!-- ========== CENTRAL USERS TABLE ========== -->
+    <rect x="460" y="40" width="210" height="120" class="table-box" />
+    <rect x="460" y="40" width="210" height="22" class="table-header" />
+    <text x="565" y="55" text-anchor="middle" class="table-title">users</text>
+
+    <text x="472" y="72" class="pk-text">ObjectId _id (PK)</text>
+    <text x="472" y="86" class="table-text">string email (unique)</text>
+    <text x="472" y="100" class="table-text">string password_hash</text>
+    <text x="472" y="114" class="table-text">string role</text>
+    <text x="472" y="128" class="table-text">string phone</text>
+    <text x="472" y="142" class="table-text">bool blocked</text>
+
+    <!-- ========== PROFILE TABLE ========== -->
+    <rect x="90" y="40" width="200" height="90" class="table-box" />
+    <rect x="90" y="40" width="200" height="22" class="table-header" />
+    <text x="190" y="55" text-anchor="middle" class="table-title">profiles</text>
+
+    <text x="102" y="72" class="pk-text">ObjectId _id (PK)</text>
+    <text x="102" y="86" class="fk-text">ObjectId user_id (FK)</text>
+    <text x="102" y="100" class="table-text">string username</text>
+    <text x="102" y="114" class="table-text">string phone</text>
+
+    <!-- USER ─ PROFILE relationship line (1 to 1) -->
+    <path d="M290 75 C 360 65, 410 65, 460 80" class="line" />
+    <text x="315" y="60" class="card-label">1 to 1</text>
+
+    <!-- ========== APPOINTMENTS TABLE ========== -->
+    <rect x="460" y="230" width="230" height="150" class="table-box" />
+    <rect x="460" y="230" width="230" height="22" class="table-header" />
+    <text x="575" y="245" text-anchor="middle" class="table-title">appointments</text>
+
+    <text x="472" y="262" class="pk-text">ObjectId _id (PK)</text>
+    <text x="472" y="276" class="fk-text">ObjectId user_id (FK → users)</text>
+    <text x="472" y="290" class="fk-text">ObjectId service_id (FK → services)</text>
+    <text x="472" y="304" class="table-text">string owner_name</text>
+    <text x="472" y="318" class="table-text">string pet_name</text>
+    <text x="472" y="332" class="table-text">string pet_type</text>
+    <text x="472" y="346" class="table-text">date date</text>
+    <text x="472" y="360" class="table-text">string time</text>
+    <text x="472" y="374" class="table-text">string phone</text>
+    <text x="472" y="388" class="table-text">string status</text>
+    <text x="472" y="402" class="table-text">string payment_method</text>
+
+    <!-- USER ─ APPOINTMENTS (1 to M) -->
+    <path d="M565 160 C 565 185, 565 200, 575 230" class="line" />
+    <text x="575" y="190" class="card-label">1 to M</text>
+
+    <!-- ========== SERVICES TABLE ========== -->
+    <rect x="820" y="230" width="210" height="130" class="table-box" />
+    <rect x="820" y="230" width="210" height="22" class="table-header" />
+    <text x="925" y="245" text-anchor="middle" class="table-title">services</text>
+
+    <text x="832" y="262" class="pk-text">ObjectId _id (PK)</text>
+    <text x="832" y="276" class="table-text">string name</text>
+    <text x="832" y="290" class="table-text">string description</text>
+    <text x="832" y="304" class="table-text">number price</text>
+    <text x="832" y="318" class="table-text">string category</text>
+    <text x="832" y="332" class="table-text">string duration</text>
+    <text x="832" y="346" class="table-text">bool is_active</text>
+
+    <!-- SERVICES ─ APPOINTMENTS (1 to M) -->
+    <path d="M820 270 C 770 260, 720 255, 690 260" class="line" />
+    <text x="760" y="252" class="card-label">1 to M</text>
+
+    <!-- ========== PETS TABLE ========== -->
+    <rect x="820" y="40" width="210" height="140" class="table-box" />
+    <rect x="820" y="40" width="210" height="22" class="table-header" />
+    <text x="925" y="55" text-anchor="middle" class="table-title">pets</text>
+
+    <text x="832" y="72" class="pk-text">ObjectId _id (PK)</text>
+    <text x="832" y="86" class="table-text">string name</text>
+    <text x="832" y="100" class="table-text">string type</text>
+    <text x="832" y="114" class="table-text">string breed</text>
+    <text x="832" y="128" class="table-text">number age</text>
+    <text x="832" y="142" class="table-text">string gender</text>
+    <text x="832" y="156" class="table-text">bool is_available</text>
+
+    <!-- ========== ADOPTION APPLICATIONS TABLE ========== -->
+    <rect x="820" y="400" width="250" height="150" class="table-box" />
+    <rect x="820" y="400" width="250" height="22" class="table-header" />
+    <text x="945" y="415" text-anchor="middle" class="table-title">adoption_applications</text>
+
+    <text x="832" y="432" class="pk-text">ObjectId _id (PK)</text>
+    <text x="832" y="446" class="fk-text">ObjectId user_id (FK → users)</text>
+    <text x="832" y="460" class="fk-text">ObjectId pet_id (FK → pets)</text>
+    <text x="832" y="474" class="table-text">string full_name</text>
+    <text x="832" y="488" class="table-text">string email</text>
+    <text x="832" y="502" class="table-text">string phone</text>
+    <text x="832" y="516" class="table-text">string address</text>
+    <text x="832" y="530" class="table-text">string reason</text>
+    <text x="832" y="544" class="table-text">string status</text>
+
+    <!-- USER ─ ADOPTION_APPLICATIONS (1 to M) -->
+    <path d="M620 150 C 720 180, 790 220, 845 400" class="line" />
+    <text x="760" y="210" class="card-label">1 to M</text>
+
+    <!-- PETS ─ ADOPTION_APPLICATIONS (1 to M) -->
+    <path d="M925 180 C 930 230, 935 280, 935 400" class="line" />
+    <text x="945" y="250" class="card-label">1 to M</text>
+
+    <!-- ========== CONTACTS TABLE ========== -->
+    <rect x="90" y="250" width="220" height="130" class="table-box" />
+    <rect x="90" y="250" width="220" height="22" class="table-header" />
+    <text x="200" y="265" text-anchor="middle" class="table-title">contacts</text>
+
+    <text x="102" y="282" class="pk-text">ObjectId _id (PK)</text>
+    <text x="102" y="296" class="table-text">string name</text>
+    <text x="102" y="310" class="table-text">string email</text>
+    <text x="102" y="324" class="table-text">string phone</text>
+    <text x="102" y="338" class="table-text">string message</text>
+    <text x="102" y="352" class="table-text">string status</text>
+    <text x="102" y="366" class="table-text">string admin_notes</text>
+
+    <!-- USER ─ CONTACTS (1 to M, logical via email) -->
+    <path d="M460 120 C 350 150, 280 200, 230 250" class="line" />
+    <text x="305" y="190" class="card-label">1 to M</text>
+
+    <!-- ========== REVIEWS TABLE ========== -->
+    <rect x="460" y="430" width="230" height="130" class="table-box" />
+    <rect x="460" y="430" width="230" height="22" class="table-header" />
+    <text x="575" y="445" text-anchor="middle" class="table-title">reviews</text>
+
+    <text x="472" y="462" class="pk-text">ObjectId _id (PK)</text>
+    <text x="472" y="476" class="fk-text">ObjectId user_id (FK → users)</text>
+    <text x="472" y="490" class="table-text">string full_name</text>
+    <text x="472" y="504" class="table-text">string email</text>
+    <text x="472" y="518" class="table-text">number rating</text>
+    <text x="472" y="532" class="table-text">string comment</text>
+    <text x="472" y="546" class="table-text">string status</text>
+
+    <!-- USER ─ REVIEWS (1 to M) -->
+    <path d="M550 160 C 540 220, 540 300, 575 430" class="line" />
+    <text x="540" y="250" class="card-label">1 to M</text>
+  </svg>
+</body>
+</html>
